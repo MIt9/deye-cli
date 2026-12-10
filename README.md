@@ -4,7 +4,7 @@ Deye solar inverters from the terminal, over the official [DeyeCloud OpenAPI](ht
 
 Unofficial project, not affiliated with Deye.
 
-**Status:** not yet verified against a real account. The offline `selftest` passes; no read or write has been tried on a real inverter.
+**Status:** reads verified on a personal account with a single-phase hybrid inverter (EU data center): station and device data, history and alerts work. On that inverter `battery`, `system` and `tou` answer `2106001: config point not supported`; `device-list` and `station-authlog-list` are for business accounts. No write has been tried.
 
 ## Install
 
@@ -31,6 +31,9 @@ deye-cli battery       # battery settings
 deye-cli system        # work mode settings
 deye-cli tou           # time of use schedule
 deye-cli stations      # stations and their devices
+deye-cli outages days=7   # when the grid was off
+deye-cli loads min=1000   # when something drawing 1 kW or more was on
+deye-cli watch            # notify when the grid goes off or comes back, and on low battery
 
 deye-cli help                                # every command
 deye-cli help battery                        # search
