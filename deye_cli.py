@@ -20,13 +20,25 @@ import urllib.request
 import certifi
 import ssl
 
-VERSION = "0.1.0"  # must match the release tag, CI checks it
+VERSION = "0.1.1"  # must match the release tag, CI checks it
 ROOT = pathlib.Path(__file__).parent
 INSTALLER = "https://raw.githubusercontent.com/MIt9/deye-cli/main/install.sh"
 CONFIG = pathlib.Path.home() / ".config" / "deye-cli.json"
 REGIONS = {
     "eu": "https://eu1-developer.deyecloud.com",
     "us": "https://us1-developer.deyecloud.com",
+    "india": "https://india-developer.deyecloud.com",
+}
+# From the vendor's DeyeCloud skills bundle.
+NOTES = {
+    "order-sys-tou-update": "Send exactly 6 intervals, time as HH:mm in 5-minute steps. "
+                            "`tou` returns time as HHmm: convert before writing it back.",
+}
+ERROR_HINTS = {
+    "2101006": "bad parameters (time of use needs exactly 6 intervals)",
+    "2101019": "wrong credentials, expired token or wrong data center",
+    "2101027": "no write permission for this device, ask the station owner",
+    "2104004": "the device is still running the previous command, check order-result and retry",
 }
 SECRET = ("password", "secret", "token")
 SHORTCUTS = {
@@ -62,7 +74,9 @@ def post(url, body, token=None, method="POST"):
     except json.JSONDecodeError:
         raise ApiError("the server did not answer with JSON")
     if answer.get("success") is False:
-        raise ApiError(f"{answer.get('code')}: {answer.get('msg')}")
+        code = str(answer.get("code"))
+        hint = f" ({ERROR_HINTS[code]})" if code in ERROR_HINTS else ""
+        raise ApiError(f"{code}: {answer.get('msg')}{hint}")
     return answer
 
 
@@ -196,6 +210,8 @@ def print_command(name, command):
     print(command["summary"])
     print("WRITE: changes your account or inverter, asks for confirmation."
           if command["write"] else "Reads only.")
+    if name in NOTES:
+        print(f"Note: {NOTES[name]}")
     for key, info in command["params"].items():
         line = f"  {key:<24} {info['type']}{', required' if info.get('required') else ''}"
         if info.get("enum"):
@@ -235,9 +251,9 @@ SHORTCUTS""")
 
 def login(commands):
     print("Create an app at https://developer.deyecloud.com/app to get AppId and AppSecret.")
-    region = input("Data center, eu or us [eu]: ").strip().lower() or "eu"
+    region = input("Data center, eu, us or india [eu]: ").strip().lower() or "eu"
     if region not in REGIONS:
-        sys.exit("region must be eu or us")
+        sys.exit(f"region must be one of: {', '.join(REGIONS)}")
     config = {
         "region": region,
         "appId": input("AppId: ").strip(),
@@ -309,6 +325,7 @@ def selftest(commands):
     assert commands["order-sys-workmode-update"]["write"]
     assert all(c["write"] for n, c in commands.items() if n.startswith("order-") and n != "order-result")
     assert all(target in commands for target in SHORTCUTS.values())
+    assert all(target in commands for target in NOTES)
     defaults = find_defaults({"stationList": [{"id": 7, "deviceListItems": [
         {"deviceType": "COLLECTOR", "deviceSn": "L"}, {"deviceType": "INVERTER", "deviceSn": "I"}]}]})
     assert defaults == {"stationId": 7, "deviceSn": "I"}

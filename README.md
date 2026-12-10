@@ -44,6 +44,8 @@ Reads fill in your station id and inverter serial. Writes need them spelled out 
 
 **Writes change how your inverter charges, discharges and exports to the grid.** `order-customcontrol` sends raw Modbus. Use them only if you know what the setting does.
 
+Data centers: `eu` (Europe, Africa, Asia-Pacific), `us` (Americas), `india`. The API allows about 60 requests a minute, and data refreshes every 1-5 minutes, so poll no faster than once a minute. A device runs one command at a time.
+
 `deye-cli dump` tries the reads and saves the answers to `deye-dump.json`. It contains serial numbers and your station's location, so do not publish it.
 
 ## From source
