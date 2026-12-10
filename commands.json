@@ -1,0 +1,902 @@
+{
+ "account-info": {
+  "method": "POST",
+  "params": {},
+  "path": "/v1.0/account/info",
+  "summary": "Query relationship between account and the organization it belongs to",
+  "write": false
+ },
+ "config-battery": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/config/battery",
+  "summary": "Obtain battery-ralated parameter value",
+  "write": false
+ },
+ "config-system": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/config/system",
+  "summary": "Obtain system work mode ralated parameter value",
+  "write": false
+ },
+ "config-tou": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/config/tou",
+  "summary": "Obtain time of use configuration",
+  "write": false
+ },
+ "device-addlogger": {
+  "method": "POST",
+  "params": {
+   "deviceSns": {
+    "type": "array"
+   }
+  },
+  "path": "/v1.0/device/addLogger",
+  "summary": "Add loggers to business account. Up to 10 devices per batch",
+  "write": true
+ },
+ "device-alertlist": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "type": "string"
+   },
+   "deviceType": {
+    "doc": "Optional. If passed, deviceSn and deviceType will be used together to resolve the device. Options: INVERTER(string inverter, hybrid inverter, off-grid inverter) MICRO_INVERTER MICRO_STORAGE_IN_ONE PCS",
+    "type": "string"
+   },
+   "endTimestamp": {
+    "required": true,
+    "type": "integer"
+   },
+   "page": {
+    "doc": "which page to display. default is 1 if not provided",
+    "type": "integer"
+   },
+   "size": {
+    "doc": "size of one page\uff0cdefault is 20, max is 100",
+    "type": "integer"
+   },
+   "startTimestamp": {
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/device/alertList",
+  "summary": "Retrieve device alert list using 10-digit Unix timestamp(in seconds)",
+  "write": false
+ },
+ "device-deletelogger": {
+  "method": "POST",
+  "params": {
+   "deviceSns": {
+    "type": "array"
+   }
+  },
+  "path": "/v1.0/device/deleteLogger",
+  "summary": "Remove loggers from business account. Up to 10 devices per batch",
+  "write": true
+ },
+ "device-history": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "deviceType": {
+    "doc": "Optional. If passed, deviceSn and deviceType will be used together to resolve the device. Options: INVERTER(string inverter, hybrid inverter, off-grid inverter) MICRO_INVERTER MICRO_STORAGE_IN_ONE PCS",
+    "type": "string"
+   },
+   "endAt": {
+    "doc": "Coule be null if granularity=1, Others is same with startAt",
+    "type": "string"
+   },
+   "granularity": {
+    "required": true,
+    "type": "integer"
+   },
+   "measurePoints": {
+    "type": "array"
+   },
+   "startAt": {
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/device/history",
+  "summary": "Retrieve device history data",
+  "write": false
+ },
+ "device-historyraw": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "deviceType": {
+    "doc": "Optional. If passed, deviceSn and deviceType will be used together to resolve the device. Options: INVERTER(string inverter, hybrid inverter, off-grid inverter) MICRO_INVERTER MICRO_STORAGE_IN_ONE PCS",
+    "type": "string"
+   },
+   "endTimestamp": {
+    "required": true,
+    "type": "integer"
+   },
+   "measurePoints": {
+    "required": true,
+    "type": "array"
+   },
+   "startTimestamp": {
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/device/historyRaw",
+  "summary": "Retrieve device history data by timestamp",
+  "write": false
+ },
+ "device-latest": {
+  "method": "POST",
+  "params": {
+   "deviceList": {
+    "required": true,
+    "type": "array"
+   },
+   "deviceType": {
+    "doc": "Optional. If passed, all deviceSn values in deviceList will be resolved with this deviceType. Options: INVERTER(string inverter, hybrid inverter, off-grid inverter) MICRO_INVERTER MICRO_STORAGE_IN_ONE PCS",
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/device/latest",
+  "summary": "Fetch latest data of devices, supporting querying in batch, up to 10 devices per batch",
+  "write": false
+ },
+ "device-list": {
+  "method": "POST",
+  "params": {
+   "page": {
+    "doc": "page number,default=1",
+    "type": "integer"
+   },
+   "size": {
+    "doc": "page size\uff0cmax:200, default=20",
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/device/list",
+  "summary": "Fetch device list for business members",
+  "write": false
+ },
+ "device-measurepoints": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "deviceType": {
+    "doc": "default is INVERTER Options: INVERTER;MICRO_INVERTER;MICRO_STORAGE_IN_ONE;MECD",
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/device/measurePoints",
+  "summary": "Fetch measure points according to deviceSn",
+  "write": false
+ },
+ "device-register": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "doc": "deviceSn cannot be empty",
+    "required": true,
+    "type": "string"
+   },
+   "gatewaySn": {
+    "required": true,
+    "type": "string"
+   },
+   "stationId": {
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/device/register",
+  "summary": "Add datalogger into station",
+  "write": true
+ },
+ "order-battery-modecontrol": {
+  "method": "POST",
+  "params": {
+   "action": {
+    "doc": "action=on:enable, action=off:disable",
+    "required": true,
+    "type": "string"
+   },
+   "batteryModeType": {
+    "enum": [
+     "GEN_CHARGE",
+     "GRID_CHARGE"
+    ],
+    "required": true,
+    "type": "string"
+   },
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/order/battery/modeControl",
+  "summary": "Enable or disable the chargeMode",
+  "write": true
+ },
+ "order-battery-parameter-update": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "paramterType": {
+    "enum": [
+     "MAX_CHARGE_CURRENT",
+     "MAX_DISCHARGE_CURRENT",
+     "GRID_CHARGE_AMPERE",
+     "BATT_LOW"
+    ],
+    "required": true,
+    "type": "string"
+   },
+   "value": {
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/order/battery/parameter/update",
+  "summary": "Set the value of battery-related parameter",
+  "write": true
+ },
+ "order-battery-type-update": {
+  "method": "POST",
+  "params": {
+   "batteryType": {
+    "required": true,
+    "type": "string"
+   },
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/order/battery/type/update",
+  "summary": "Set battery type",
+  "write": true
+ },
+ "order-customcontrol": {
+  "method": "POST",
+  "params": {
+   "content": {
+    "doc": "modus protocol command",
+    "required": true,
+    "type": "string"
+   },
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "timeoutSeconds": {
+    "doc": "range,10~600",
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/order/customControl",
+  "summary": "send command in modbus protcol",
+  "write": true
+ },
+ "order-gridpeakshaving-control": {
+  "method": "POST",
+  "params": {
+   "action": {
+    "required": true,
+    "type": "string"
+   },
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "power": {
+    "doc": "If this value is not set, it keep it was",
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/order/gridPeakShaving/control",
+  "summary": "Enable/disable grid peak shaving",
+  "write": true
+ },
+ "order-result": {
+  "method": "GET",
+  "params": {
+   "orderId": {
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/order/{orderId}",
+  "summary": "Get the result of command execution",
+  "write": false
+ },
+ "order-smartload-update": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "deviceType": {
+    "doc": "default is INVERTER Options: INVERTER;MICRO_INVERTER;MICRO_STORAGE_IN_ONE;MECD",
+    "type": "string"
+   },
+   "offSOC": {
+    "doc": "smartload off battery SOC",
+    "type": "integer"
+   },
+   "offVoltage": {
+    "doc": "smartload off battery voltage",
+    "type": "integer"
+   },
+   "onGridAlwaysOn": {
+    "doc": "true-enable 'on grid alwasys on'; false-disable 'on grid alwasys on'",
+    "type": "boolean"
+   },
+   "onSOC": {
+    "doc": "smartload on battery SOC",
+    "type": "integer"
+   },
+   "onVoltage": {
+    "doc": "smartload on battery voltage",
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/order/smartload/update",
+  "summary": "Set parameter of smartload",
+  "write": true
+ },
+ "order-sys-energypattern-update": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "energyPattern": {
+    "doc": "options:BATTERY_FIRST;LOAD_FIRST",
+    "enum": [
+     "BATTERY_FIRST",
+     "LOAD_FIRST"
+    ],
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/order/sys/energyPattern/update",
+  "summary": "Set energy pattern as BATTERY_FIRST or LOAD_FIRST",
+  "write": true
+ },
+ "order-sys-limitcontrol": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "limitControlFunctionType": {
+    "doc": "options:SELL_FIRST;ZERO_EXPORT_TO_UPS_LOAD;ZERO_EXPORT_TO_CT;ZERO_EXPORT_TO_WIRELESS_CT",
+    "enum": [
+     "SELL_FIRST",
+     "ZERO_EXPORT_TO_UPS_LOAD",
+     "ZERO_EXPORT_TO_CT",
+     "ZERO_EXPORT_TO_WIRELESS_CT"
+    ],
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/order/sys/limitControl",
+  "summary": "Set limit control function as SELL_FIRST,ZERO_EXPORT_TO_UPS_LOAD,ZERO_EXPORT_TO_CT or ZERO_EXPORT_TO_WIRELESS_CT",
+  "write": true
+ },
+ "order-sys-power-update": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "powerType": {
+    "enum": [
+     "MAX_SELL_POWER",
+     "MAX_SOLAR_POWER",
+     "ZERO_EXPORT_POWER"
+    ],
+    "required": true,
+    "type": "string"
+   },
+   "value": {
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/order/sys/power/update",
+  "summary": "Set the value for MAX_SELL_POWER or MAX_SOLAR_POWER",
+  "write": true
+ },
+ "order-sys-solarsell-control": {
+  "method": "POST",
+  "params": {
+   "action": {
+    "doc": "action=on:enable solar sell, action=off:disable soalr sell",
+    "required": true,
+    "type": "string"
+   },
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/order/sys/solarSell/control",
+  "summary": "Enable or disable solarsell",
+  "write": true
+ },
+ "order-sys-tou-switch": {
+  "method": "POST",
+  "params": {
+   "action": {
+    "required": true,
+    "type": "string"
+   },
+   "days": {
+    "doc": "If action is on, fill this field with the days of the week you want to switch on",
+    "enum": [
+     "MONDAY",
+     "TUESDAY",
+     "WEDNESDAY",
+     "THURSDAY",
+     "FRIDAY",
+     "SATURDAY",
+     "SUNDAY"
+    ],
+    "type": "array"
+   },
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/order/sys/tou/switch",
+  "summary": "Switch of TOU",
+  "write": true
+ },
+ "order-sys-tou-update": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "timeUseSettingItems": {
+    "doc": "set the strategy for 6 time intervals.Have to be passed in sequence",
+    "required": true,
+    "type": "array"
+   }
+  },
+  "path": "/v1.0/order/sys/tou/update",
+  "summary": "Set time of use for the device",
+  "write": true
+ },
+ "order-sys-workmode-update": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "workMode": {
+    "doc": "options:SELLING_FIRST;ZERO_EXPORT_TO_LOAD;ZERO_EXPORT_TO_CT;For micro storage:GREEN_POWER_MODE;FULL_CHARGE_MODE;CUSTOMIZED_MODE",
+    "enum": [
+     "SELLING_FIRST",
+     "ZERO_EXPORT_TO_LOAD",
+     "ZERO_EXPORT_TO_CT",
+     "GREEN_POWER_MODE",
+     "FULL_CHARGE_MODE",
+     "CUSTOMIZED_MODE"
+    ],
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/order/sys/workMode/update",
+  "summary": "set system work mode as SELLING_FIRST,ZERO_EXPORT_TO_LOAD or ZERO_EXPORT_TO_CT",
+  "write": true
+ },
+ "station-alertlist": {
+  "method": "POST",
+  "params": {
+   "endTimestamp": {
+    "required": true,
+    "type": "integer"
+   },
+   "page": {
+    "doc": "page number,default=1",
+    "type": "integer"
+   },
+   "size": {
+    "doc": "size for one page\uff0cmax=200, default=20",
+    "type": "integer"
+   },
+   "startTimestamp": {
+    "required": true,
+    "type": "integer"
+   },
+   "stationId": {
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/station/alertList",
+  "summary": "Retrieve Alert List for stations",
+  "write": false
+ },
+ "station-authlog-list": {
+  "method": "POST",
+  "params": {
+   "endTimestamp": {
+    "doc": "end time of operation, 10-digit Unix timestamp in seconds",
+    "type": "integer"
+   },
+   "lastId": {
+    "doc": "cursor for pagination, the id of the last record from the previous page, not required for the first page",
+    "type": "integer"
+   },
+   "size": {
+    "doc": "size for one page, max=200, default=20",
+    "type": "integer"
+   },
+   "startTimestamp": {
+    "doc": "start time of operation, 10-digit Unix timestamp in seconds",
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/station/authLog/list",
+  "summary": "Fetch the station authorization logs of the merchant",
+  "write": false
+ },
+ "station-create": {
+  "method": "POST",
+  "params": {
+   "constructionCost": {
+    "type": "number"
+   },
+   "contactPhone": {
+    "type": "string"
+   },
+   "currency": {
+    "required": true,
+    "type": "string"
+   },
+   "gridInterconnectionType": {
+    "enum": [
+     "DISTRIBUTED_FULLY",
+     "EXCESS",
+     "OFF_GRID",
+     "BATTERY_BACKUP",
+     "GROUND_FULLY",
+     "CENTRALIZED_FULLY",
+     "GEN_USE_BTR",
+     "GEN_USE",
+     "GRID_USE_BTR",
+     "USE_BTR",
+     "PV_BTR_USE"
+    ],
+    "required": true,
+    "type": "string"
+   },
+   "installationAzimuthAngle": {
+    "type": "number"
+   },
+   "installationTiltAngle": {
+    "type": "number"
+   },
+   "installedCapacity": {
+    "required": true,
+    "type": "number"
+   },
+   "locationAddress": {
+    "required": true,
+    "type": "string"
+   },
+   "locationLat": {
+    "doc": "station latitude",
+    "required": true,
+    "type": "number"
+   },
+   "locationLng": {
+    "doc": "station Longitude",
+    "required": true,
+    "type": "number"
+   },
+   "mergeElectricPrice": {
+    "doc": "unitPrice\uff08currency/kWh\uff09",
+    "type": "number"
+   },
+   "name": {
+    "required": true,
+    "type": "string"
+   },
+   "ownerCompany": {
+    "type": "string"
+   },
+   "ownerName": {
+    "type": "string"
+   },
+   "region": {
+    "required": true,
+    "type": "object"
+   },
+   "startOperatingTime": {
+    "type": "string"
+   },
+   "stationImage": {
+    "type": "string"
+   },
+   "type": {
+    "enum": [
+     "HOUSE_ROOF",
+     "COMMERCIAL_ROOF",
+     "INDUSTRIAL_ROOF",
+     "GROUND"
+    ],
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/station/create",
+  "summary": "Create a station",
+  "write": true
+ },
+ "station-detail": {
+  "method": "POST",
+  "params": {
+   "stationId": {
+    "doc": "\u7535\u7ad9ID",
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/station/detail",
+  "summary": "Fetch detail of a single station",
+  "write": false
+ },
+ "station-device": {
+  "method": "POST",
+  "params": {
+   "page": {
+    "doc": "page,default:1",
+    "type": "integer"
+   },
+   "size": {
+    "doc": "size for one page,max:200,default:20",
+    "type": "integer"
+   },
+   "stationIds": {
+    "doc": "stationIds",
+    "required": true,
+    "type": "array"
+   }
+  },
+  "path": "/v1.0/station/device",
+  "summary": "Fetch device list of the station in batch",
+  "write": false
+ },
+ "station-history": {
+  "method": "POST",
+  "params": {
+   "endAt": {
+    "doc": "End date",
+    "type": "string"
+   },
+   "granularity": {
+    "doc": "The granularity of the telemetry data.",
+    "required": true,
+    "type": "integer"
+   },
+   "startAt": {
+    "doc": "Start date",
+    "required": true,
+    "type": "string"
+   },
+   "stationId": {
+    "doc": "station ID",
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/station/history",
+  "summary": "Retrieve history data of the station",
+  "write": false
+ },
+ "station-history-power": {
+  "method": "POST",
+  "params": {
+   "endTimestamp": {
+    "required": true,
+    "type": "integer"
+   },
+   "startTimestamp": {
+    "required": true,
+    "type": "integer"
+   },
+   "stationId": {
+    "doc": "station ID",
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/station/history/power",
+  "summary": "Retrieve history data of the station by timestamps in seconds(10-digit)",
+  "write": false
+ },
+ "station-latest": {
+  "method": "POST",
+  "params": {
+   "stationId": {
+    "doc": "stationId",
+    "required": true,
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/station/latest",
+  "summary": "Fetch latest data of the station",
+  "write": false
+ },
+ "station-list": {
+  "method": "POST",
+  "params": {
+   "page": {
+    "doc": "page,default value is 1",
+    "type": "integer"
+   },
+   "size": {
+    "doc": "size for one page\uff0cdefault value is 20, max value is:200",
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/station/list",
+  "summary": "Fetch station list under the account",
+  "write": false
+ },
+ "station-listwithdevice": {
+  "method": "POST",
+  "params": {
+   "deviceType": {
+    "type": "string"
+   },
+   "page": {
+    "doc": "page,default value:1",
+    "type": "integer"
+   },
+   "size": {
+    "doc": "size for one page,default value is 20, max value is:50",
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/station/listWithDevice",
+  "summary": "Fetch station list under the account along with its devices",
+  "write": false
+ },
+ "strategy-dynamiccontrol": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   },
+   "gridChargeAction": {
+    "doc": "gridChargeAction has to be one of on;off",
+    "type": "string"
+   },
+   "gridChargeAmpere": {
+    "type": "integer"
+   },
+   "maxSellPower": {
+    "type": "integer"
+   },
+   "maxSolarPower": {
+    "type": "integer"
+   },
+   "solarSellAction": {
+    "doc": "solarSellAction has to be one of on;off",
+    "type": "string"
+   },
+   "timeUseSettingItems": {
+    "doc": "set the strategy for 6 time intervals.Have to be passed in sequence",
+    "type": "array"
+   },
+   "touAction": {
+    "doc": "touAction has to be one of on;off",
+    "type": "string"
+   },
+   "touDays": {
+    "doc": "If action is on, fill this field with the days of the week you want to switch on",
+    "enum": [
+     "MONDAY",
+     "TUESDAY",
+     "WEDNESDAY",
+     "THURSDAY",
+     "FRIDAY",
+     "SATURDAY",
+     "SUNDAY"
+    ],
+    "type": "array"
+   },
+   "workMode": {
+    "doc": "options:SELLING_FIRST;ZERO_EXPORT_TO_LOAD;ZERO_EXPORT_TO_CT",
+    "enum": [
+     "SELLING_FIRST",
+     "ZERO_EXPORT_TO_LOAD",
+     "ZERO_EXPORT_TO_CT",
+     "GREEN_POWER_MODE",
+     "FULL_CHARGE_MODE",
+     "CUSTOMIZED_MODE"
+    ],
+    "type": "string"
+   },
+   "zeroExportPower": {
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/strategy/dynamicControl",
+  "summary": "Dynamic Control",
+  "write": true
+ },
+ "strategy-dynamiccontrol-read": {
+  "method": "POST",
+  "params": {
+   "deviceSn": {
+    "required": true,
+    "type": "string"
+   }
+  },
+  "path": "/v1.0/strategy/dynamicControl/read",
+  "summary": "Read Control",
+  "write": true
+ },
+ "strategy-dynamiccontrol-readresult": {
+  "method": "POST",
+  "params": {
+   "orderId": {
+    "type": "integer"
+   }
+  },
+  "path": "/v1.0/strategy/dynamicControl/readResult",
+  "summary": "Query the result of current Dynamic Control",
+  "write": false
+ }
+}

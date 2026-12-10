@@ -1,0 +1,44 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: grep -q "^VERSION = \"${GITHUB_REF_NAME#v}\"" deye_cli.py
+        shell: bash
+      - run: pip install -r requirements.txt pyinstaller
+      - run: |
+          name="deye-cli-$(uname -s)-$(uname -m)"
+          # onedir, not onefile: onefile unpacks on every launch (7 s on macOS)
+          pyinstaller --onedir --name deye-cli --add-data "commands.json:." --collect-data certifi deye_cli.py
+          dist/deye-cli/deye-cli selftest
+          mkdir release
+          tar -czf "release/$name.tar.gz" -C dist deye-cli
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: release/*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

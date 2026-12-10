@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+openapi.json
+deye-dump.json
+build/
+dist/
+*.spec
